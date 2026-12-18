@@ -31,7 +31,9 @@ jobs:
         shell: bash
         run: |
           mkdir -p src-tauri/resources
-          cp bundled-mods/koch-badge-mod/build/libs/koch-badge-*.jar src-tauri/resources/koch-badge.jar
+          JAR=$(ls bundled-mods/koch-badge-mod/build/libs/koch-badge-*.jar | grep -vE '(-sources|-dev)\.jar$' | head -n 1)
+          echo "Copying: $JAR"
+          cp "$JAR" src-tauri/resources/koch-badge.jar
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
